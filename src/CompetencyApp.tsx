@@ -2,142 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as XLSX from 'xlsx';
 import { Upload, FileDown, Settings, Users, CheckCircle2, AlertCircle, Info, Pencil, X, Save } from 'lucide-react';
 
-const defaultCommentBank = `Năng lực/Phẩm chất,Mức,Nhận xét
-Yêu nước,Tốt,"Em yêu thiên nhiên, quê hương và có những việc làm thiết thực bảo vệ thiên nhiên."
-Yêu nước,Tốt,"Em tích cực tham gia các hoạt động tập thể và thực hiện tốt nội quy trường lớp."
-Yêu nước,Tốt,"Em biết trân trọng, bảo vệ tự nhiên và tự hào về truyền thống quê hương."
-Yêu nước,Đạt,"Em có ý thức thực hiện nội quy và tham gia các hoạt động chung."
-Yêu nước,Đạt,"Em biết yêu quê hương đất nước qua các bài học."
-Yêu nước,Đạt,"Em tham gia đầy đủ các hoạt động của trường lớp."
-Yêu nước,Cần cố gắng,"Em cần tích cực hơn trong các hoạt động tập thể."
-Yêu nước,Cần cố gắng,"Em cần có ý thức hơn trong việc bảo vệ môi trường và của công."
-Yêu nước,Cần cố gắng,"Em ít tham gia các phong trào của lớp, cần cố gắng hơn."
-Nhân ái,Tốt,"Em hòa đồng, biết giúp đỡ và chia sẻ với bạn bè."
-Nhân ái,Tốt,"Em vui vẻ hòa đồng, tôn trọng người lớn tuổi, yêu quý bạn bè."
-Nhân ái,Tốt,"Em có tấm lòng nhân ái, sẵn sàng giúp đỡ người gặp hoàn cảnh khó khăn."
-Nhân ái,Đạt,"Em cư xử hòa nhã với bạn bè và thầy cô."
-Nhân ái,Đạt,"Em biết yêu thương và giúp đỡ bạn bè phù hợp với hoàn cảnh."
-Nhân ái,Đạt,"Em biết chia sẻ buồn vui cùng bạn bè trong lớp."
-Nhân ái,Cần cố gắng,"Em cần chủ động hơn trong việc giúp đỡ bạn bè."
-Nhân ái,Cần cố gắng,"Em còn hay trêu chọc bạn, cần đoàn kết hơn."
-Nhân ái,Cần cố gắng,"Em chưa biết kiềm chế cảm xúc, cần hòa nhã hơn với bạn."
-Chăm chỉ,Tốt,"Em đi học đầy đủ, đúng giờ, tự giác thực hiện nhiệm vụ học tập."
-Chăm chỉ,Tốt,"Em chăm học và hoàn thành xuất sắc nhiệm vụ học tập."
-Chăm chỉ,Tốt,"Em có ý thức học hỏi, tự giác làm bài và có ý chí vượt khó."
-Chăm chỉ,Đạt,"Em có ý thức học tập và hoàn thành nhiệm vụ được giao."
-Chăm chỉ,Đạt,"Em chăm chú nghe giảng và làm bài tập đầy đủ."
-Chăm chỉ,Đạt,"Em hoàn thành các bài học trên lớp."
-Chăm chỉ,Cần cố gắng,"Em cần tập trung hơn trong học tập."
-Chăm chỉ,Cần cố gắng,"Em chưa chăm học đều, thường xuyên quên sách vở."
-Chăm chỉ,Cần cố gắng,"Em hay làm việc riêng trong giờ học, cần chú ý hơn."
-Trung thực,Tốt,"Em trung thực trong học tập và sinh hoạt, không tham của rơi."
-Trung thực,Tốt,"Em luôn thật thà, biết nhận lỗi và sửa lỗi khi phạm lỗi."
-Trung thực,Tốt,"Em không nói dối, trung thực trong kiểm tra và đánh giá."
-Trung thực,Đạt,"Em thực hiện tương đối tốt các yêu cầu học tập, biết nhận lỗi."
-Trung thực,Đạt,"Em có ý thức nói thật, không lấy đồ của bạn."
-Trung thực,Đạt,"Em biết đồng tình with những hành vi trung thực."
-Trung thực,Cần cố gắng,"Em cần mạnh dạn và trung thực hơn trong học tập."
-Trung thực,Cần cố gắng,"Em chưa tự giác nhận lỗi khi làm sai."
-Trung thực,Cần cố gắng,"Em còn chưa thật thà trong một số hoạt động, cần khắc phục."
-Trách nhiệm,Tốt,"Em có trách nhiệm với công việc được giao ở trường, lớp."
-Trách nhiệm,Tốt,"Em có ý thức bảo vệ của công, giữ gìn vệ sinh môi trường sạch sẽ."
-Trách nhiệm,Tốt,"Em luôn hoàn thành xuất sắc các nhiệm vụ do nhóm phân công."
-Trách nhiệm,Đạt,"Em thực hiện tương đối đầy đủ nhiệm vụ được giao."
-Trách nhiệm,Đạt,"Em có tham gia trực nhật và giữ vệ sinh lớp."
-Trách nhiệm,Đạt,"Em biết bảo quản đồ dùng học tập của bản thân."
-Trách nhiệm,Cần cố gắng,"Em cần nâng cao tinh thần trách nhiệm với tập thể."
-Trách nhiệm,Cần cố gắng,"Em hay quên trực nhật, cần có ý thức hơn."
-Trách nhiệm,Cần cố gắng,"Em chưa biết bảo vệ của chung, cần nhắc nhở nhiều."
-Tự chủ và tự học,Tốt,"Em có ý thức tự học và tự chủ trong mọi vấn đề."
-Tự chủ và tự học,Tốt,"Em có khả năng tự thực hiện tốt các nhiệm vụ học tập."
-Tự chủ và tự học,Tốt,"Em tự giác làm bài không cần nhắc nhở, biết tự điều chỉnh hành vi."
-Tự chủ và tự học,Đạt,"Em bước đầu biết tự thực hiện nhiệm vụ học tập."
-Tự chủ và tự học,Đạt,"Em biết tự phục vụ nhu cầu bản thân ở mức cơ bản."
-Tự chủ và tự học,Đạt,"Em hoàn thành bài tập khi có sự hướng dẫn của giáo viên."
-Tự chủ và tự học,Cần cố gắng,"Em chưa có ý thức tự học, cần nhắc nhở nhiều."
-Tự chủ và tự học,Cần cố gắng,"Em phụ thuộc vào người khác, chưa tự giác làm bài."
-Tự chủ và tự học,Cần cố gắng,"Em cần chủ động hơn trong học tập và rèn luyện."
-Giao tiếp và hợp tác,Tốt,"Em trình bày rõ ràng, ngắn gọn nội dung cần trao đổi."
-Giao tiếp và hợp tác,Tốt,"Em biết trao đổi ý kiến cùng bạn rất tốt, mạnh dạn đưa ra ý kiến cá nhân."
-Giao tiếp và hợp tác,Tốt,"Em có khả năng phối hợp với bạn bè khi làm việc nhóm rất hiệu quả."
-Giao tiếp và hợp tác,Đạt,"Em biết cách giao tiếp cơ bản và hợp tác với nhóm."
-Giao tiếp và hợp tác,Đạt,"Em biết lắng nghe và chia sẻ ý kiến với các bạn."
-Giao tiếp và hợp tác,Đạt,"Em tham gia hoạt động nhóm tương đối tốt."
-Giao tiếp và hợp tác,Cần cố gắng,"Em chưa mạnh dạn trong giao tiếp và hợp tác."
-Giao tiếp và hợp tác,Cần cố gắng,"Em còn thụ động, ít phát biểu, cần cố gắng hơn."
-Giao tiếp và hợp tác,Cần cố gắng,"Em ít tham gia vào các hoạt động thảo luận nhóm."
-Giải quyết vấn đề,Tốt,"Em biết thu thập thông tin và tình huống, nhận ra những vấn đề đơn giản."
-Giải quyết vấn đề,Tốt,"Em có năng lực giải quyết vấn đề, sáng tạo trong học tập."
-Giải quyết vấn đề,Tốt,"Em xử lý tình huống nhanh, chính xác và có ý tưởng độc đáo."
-Giải quyết vấn đề,Đạt,"Em có khả năng giải quyết các vấn đề cơ bản."
-Giải quyết vấn đề,Đạt,"Em bước đầu biết cách thức giải quyết vấn đề theo hướng dẫn."
-Giải quyết vấn đề,Đạt,"Em biết xử lý các tình huống quen thuộc trong bài học."
-Giải quyết vấn đề,Cần cố gắng,"Em xử lí tình huống còn lúng túng, chưa linh hoạt."
-Giải quyết vấn đề,Cần cố gắng,"Em chưa biết cách giải quyết các bài tập khó, cần nỗ lực hơn."
-Giải quyết vấn đề,Cần cố gắng,"Em cần mạnh dạn hơn khi đối mặt với tình huống mới."
-Ngôn ngữ,Tốt,"Đọc to, rõ ràng, lưu loát. Câu văn ngắn gọn, dễ hiểu."
-Ngôn ngữ,Tốt,"Viết chính tả chính xác. Chữ viết đều, đúng nét, trình bày sạch đẹp."
-Ngôn ngữ,Tốt,"Em có vốn từ phong phú, diễn đạt câu trọn vẹn, sinh động."
-Ngôn ngữ,Đạt,"Đọc bài khá lưu loát, chữ viết tương đối rõ ràng."
-Ngôn ngữ,Đạt,"Hiểu nội dung bài đọc và hoàn thành tốt các bài tập."
-Ngôn ngữ,Đạt,"Em có kỹ năng nghe, nói, đọc, viết ở mức đạt yêu cầu."
-Ngôn ngữ,Cần cố gắng,"Đọc còn đánh vần chậm, mắc nhiều lỗi chính tả."
-Ngôn ngữ,Cần cố gắng,"Kĩ năng đọc hiểu văn bản còn hạn chế."
-Ngôn ngữ,Cần cố gắng,"Chữ viết chưa đúng mẫu, trình bày bài chưa khoa học."
-Tính toán,Tốt,"Nắm vững kiến thức đã học. Tính toán thành thạo, giải toán đúng."
-Tính toán,Tốt,"Thông minh, có trí nhớ tốt, tính toán nhanh và chính xác."
-Tính toán,Tốt,"Có tư duy toán tốt, giải toán có lời văn rất sáng tạo."
-Tính toán,Đạt,"Hiểu bài, nắm được các kiến thức cơ bản."
-Tính toán,Đạt,"Thực hiện được các phép tính nhưng giải toán có lời văn còn chậm."
-Tính toán,Đạt,"Đã hoàn thành nội dung môn học nhưng tính toán đôi khi nhầm lẫn."
-Tính toán,Cần cố gắng,"Chưa nắm chắc kiến thức, kĩ năng tính toán còn hạn chế."
-Tính toán,Cần cố gắng,"Tiếp thu bài chậm, tính toán chưa cẩn thận."
-Tính toán,Cần cố gắng,"Chưa nắm được cách giải toán có lời văn, cần rèn luyện nhiều."
-Khoa học,Tốt,"Hiểu bài, vận dụng tốt các kiến thức đã học vào cuộc sống."
-Khoa học,Tốt,"Chủ động nắm bắt và ghi nhớ kiến thức tốt, ham tìm tòi khám phá."
-Khoa học,Tốt,"Có vốn hiểu biết phong phú về tự nhiên và xã hội."
-Khoa học,Đạt,"Hoàn thành nội dung kiến thức môn học."
-Khoa học,Đạt,"Nắm được kiến thức cơ bản và biết vận dụng bài học vào thực tiễn."
-Khoa học,Đạt,"Biết kể tên và nhận diện các sự vật hiện tượng xung quanh."
-Khoa học,Cần cố gắng,"Cần tích cực chủ động trong học tập hơn."
-Khoa học,Cần cố gắng,"Chưa hoàn thành kiến thức kĩ năng của môn học."
-Khoa học,Cần cố gắng,"Vốn hiểu biết về tự nhiên còn hạn chế."
-Thẩm mĩ,Tốt,"Có khiếu thẩm mĩ, thực hành gấp cắt dán sản phẩm đẹp, sáng tạo."
-Thẩm mĩ,Tốt,"Hát hay, biểu diễn tự nhiên, tự tin thể hiện sắc thái bài hát."
-Thẩm mĩ,Tốt,"Em luôn hoàn thành bài vẽ nhanh và có nhiều ý tưởng độc đáo."
-Thẩm mĩ,Đạt,"Hoàn thành sản phẩm đạt yêu cầu."
-Thẩm mĩ,Đạt,"Thuộc lời ca, hát đúng giai điệu bài hát."
-Thẩm mĩ,Đạt,"Biết phối hợp màu sắc cơ bản trong các bài vẽ."
-Thẩm mĩ,Cần cố gắng,"Cần nhanh nhẹn hơn trong các thao tác kĩ thuật."
-Thẩm mĩ,Cần cố gắng,"Hát còn nhỏ, chưa đúng giai điệu, cần luyện tập thêm."
-Thẩm mĩ,Cần cố gắng,"Sản phẩm mĩ thuật chưa hoàn thiện, cần cố gắng."
-Thể chất,Tốt,"Hoàn thành tốt lượng vận động, tham gia tích cực các trò chơi."
-Thể chất,Tốt,"Thực hiện chuẩn xác các động tác thể dục, nhanh nhẹn, hoạt bát."
-Thể chất,Tốt,"Em tự giác tập luyện thể dục thể thao, phát huy tốt năng khiếu."
-Thể chất,Đạt,"Em đã thực hiện cơ bản nội dung, động tác đã học."
-Thể chất,Đạt,"Có ý thức rèn luyện, tham gia các trò chơi vận động."
-Thể chất,Đạt,"Hoàn thành lượng vận động của bài tập."
-Thể chất,Cần cố gắng,"Chưa tích cực tham gia vận động, hay đùa nghịch trong giờ."
-Thể chất,Cần cố gắng,"Chưa hoàn thành kỹ thuật động tác, cần cố gắng hơn."
-Thể chất,Cần cố gắng,"Thể lực còn yếu, cần thường xuyên tập luyện thể thao."
-Công nghệ,Tốt,"Em có hiểu biết tốt về công nghệ và biết vận dụng thực hành."
-Công nghệ,Tốt,"Hoàn thành sản phẩm kĩ thuật nhanh, đẹp và có tính ứng dụng cao."
-Công nghệ,Tốt,"Có khả năng lắp ráp, thao tác các mô hình công nghệ xuất sắc."
-Công nghệ,Đạt,"Em có kiến thức cơ bản về môn công nghệ."
-Công nghệ,Đạt,"Sản phẩm thực hành hoàn thành đạt yêu cầu của bài học."
-Công nghệ,Đạt,"Biết sử dụng các dụng cụ an toàn trong giờ học."
-Công nghệ,Cần cố gắng,"Em cần chú ý tìm hiểu thêm kiến thức về công nghệ."
-Công nghệ,Cần cố gắng,"Thao tác lắp ráp còn lóng ngóng, chưa hoàn thiện sản phẩm."
-Công nghệ,Cần cố gắng,"Cần cẩn thận hơn khi sử dụng các dụng cụ thực hành."
-Tin học,Tốt,"Em thao tác tốt với chuột và bàn phím, sử dụng máy tính an toàn."
-Tin học,Tốt,"Thực hiện nhanh và chính xác các thao tác cơ bản trên phần mềm."
-Tin học,Tốt,"Có năng khiếu tin học, tiếp thu nhanh các lệnh trên máy tính."
-Tin học,Đạt,"Em biết thực hiện được các thao tác cơ bản với máy tính."
-Tin học,Đạt,"Biết khởi động, thoát phần mềm đúng cách."
-Tin học,Đạt,"Hoàn thành các bài tập thực hành trên máy ở mức cơ bản."
-Tin học,Cần cố gắng,"Em cần thực hành nhiều hơn các thao tác máy tính."
-Tin học,Cần cố gắng,"Chưa quen với thao tác chuột và bàn phím."
-Tin học,Cần cố gắng,"Chưa nắm được các bước khởi động và sử dụng phần mềm."`;
+import defaultCommentBank from './defaultCommentBank';
 
 const criteriaMapping: Record<string, string[]> = {
   'Yêu nước': ['yêu nước'],
@@ -271,7 +136,7 @@ export default function CompetencyApp() {
       return;
     }
 
-    let colIndices = { name: -1, studentId: -1 };
+    let colIndices = { name: -1, studentId: -1, comment: -1 };
     let foundCriteriaCols: Record<string, number> = {};
     let dataStartIndex = -1;
 
@@ -281,6 +146,7 @@ export default function CompetencyApp() {
       cols.forEach((colStr, index) => {
         if (colStr.includes('họ và tên') || colStr.includes('họ tên') || colStr === 'tên học sinh') colIndices.name = index;
         if (colStr.includes('mã học sinh') || colStr.includes('mã hs') || colStr.includes('mã định danh')) colIndices.studentId = index;
+        if (colStr.includes('nhận xét') || colStr === 'n.xét' || colStr === 'nxét' || colStr.includes('nhan xet')) colIndices.comment = index;
 
         Object.keys(criteriaMapping).forEach(mainCriteria => {
           const keywords = criteriaMapping[mainCriteria];
@@ -312,6 +178,8 @@ export default function CompetencyApp() {
       
       const studentId = colIndices.studentId !== -1 ? String(row[colIndices.studentId]).trim() : '';
 
+      const importedComment = colIndices.comment !== -1 && row[colIndices.comment] ? String(row[colIndices.comment]).trim() : '';
+
       const originalGrades: Record<string, string> = {};
       const individualComments: Record<string, string> = {}; 
       const studentIndex = results.length; 
@@ -339,13 +207,18 @@ export default function CompetencyApp() {
         }
       });
 
+      const comments = generateGroupedComments(individualComments);
+      if (importedComment) {
+        comments.chung = importedComment;
+      }
+
       results.push({
         id: `std_${i}`,
         studentId,
         name,
         originalGrades,
         individualComments,
-        comments: generateGroupedComments(individualComments)
+        comments
       });
     }
 
@@ -421,135 +294,35 @@ export default function CompetencyApp() {
     closeEditModal();
   };
 
-  const exportToStandardTemplateExcel = async () => {
+const exportToStandardTemplateExcel = async () => {
     if (students.length === 0) return;
     try {
-      let wsData = [];
-      let merges = [];
-      let cols = [];
+      const wsData = [
+        ["STT", "Mã học sinh", "Họ và tên", "", "Nhận xét", "XL GK1"]
+      ];
 
-      if (gradeBlock === 'k12') {
-        wsData = [
-          [
-            "STT", "Mã học sinh", "Họ và tên ", "Học kì", 
-            "Năng lực chung", "", "", "", 
-            "Năng lực đặc thù", "", "", "", "", "", 
-            "Phẩm chất", "", "", "", "", ""
-          ],
-          [
-            "", "", "", "", 
-            "Nhận xét về năng lực", "Tự chủ và tự học", "Giao tiếp và hợp tác", "GQVĐ và sáng tạo", 
-            "Nhận xét về năng lực đặc thù", "Ngôn ngữ", "Tính toán", "Khoa học", "Thẩm mĩ", "Thể chất", 
-            "Nhận xét về phẩm chất", "Yêu nước", "Nhân ái", "Chăm chỉ", "Trung thực", "Trách nhiệm"
-          ]
-        ];
-
-        students.forEach((std, idx) => {
-          wsData.push([
-            idx + 1,
-            std.studentId || "",
-            std.name,
-            "Học kỳ 1", 
-            std.comments.chung,
-            std.individualComments["Tự chủ và tự học"] || "",
-            std.individualComments["Giao tiếp và hợp tác"] || "",
-            std.individualComments["Giải quyết vấn đề"] || "",
-            std.comments.dacThu,
-            std.individualComments["Ngôn ngữ"] || "",
-            std.individualComments["Tính toán"] || "",
-            std.individualComments["Khoa học"] || "",
-            std.individualComments["Thẩm mĩ"] || "",
-            std.individualComments["Thể chất"] || "",
-            std.comments.phamChat,
-            std.individualComments["Yêu nước"] || "",
-            std.individualComments["Nhân ái"] || "",
-            std.individualComments["Chăm chỉ"] || "",
-            std.individualComments["Trung thực"] || "",
-            std.individualComments["Trách nhiệm"] || ""
-          ]);
-        });
-
-        merges = [
-          { s: { r: 0, c: 0 }, e: { r: 1, c: 0 } },  { s: { r: 0, c: 1 }, e: { r: 1, c: 1 } }, 
-          { s: { r: 0, c: 2 }, e: { r: 1, c: 2 } },  { s: { r: 0, c: 3 }, e: { r: 1, c: 3 } }, 
-          { s: { r: 0, c: 4 }, e: { r: 0, c: 7 } }, 
-          { s: { r: 0, c: 8 }, e: { r: 0, c: 13 } },
-          { s: { r: 0, c: 14 }, e: { r: 0, c: 19 } }
-        ];
-
-        cols = [
-          { wch: 5 }, { wch: 15 }, { wch: 22 }, { wch: 10 }, 
-          { wch: 50 }, { wch: 25 }, { wch: 25 }, { wch: 25 },
-          { wch: 50 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, 
-          { wch: 50 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }
-        ];
-
-      } else {
-        wsData = [
-          [
-            "STT", "Mã học sinh", "Họ và tên ", "Học kì", 
-            "Năng lực chung", "", "", "", 
-            "Năng lực đặc thù", "", "", "", "", "", "", "", 
-            "Phẩm chất", "", "", "", "", ""
-          ],
-          [
-            "", "", "", "", 
-            "Nhận xét về năng lực", "Tự chủ và tự học", "Giao tiếp và hợp tác", "GQVĐ và sáng tạo", 
-            "Nhận xét về năng lực đặc thù", "Ngôn ngữ", "Tính toán", "Khoa học", "Thẩm mĩ", "Thể chất", "Công nghệ", "Tin học",
-            "Nhận xét về phẩm chất", "Yêu nước", "Nhân ái", "Chăm chỉ", "Trung thực", "Trách nhiệm"
-          ]
-        ];
-
-        students.forEach((std, idx) => {
-          wsData.push([
-            idx + 1,
-            std.studentId || "",
-            std.name,
-            "Học kỳ 1", 
-            std.comments.chung,
-            std.individualComments["Tự chủ và tự học"] || "",
-            std.individualComments["Giao tiếp và hợp tác"] || "",
-            std.individualComments["Giải quyết vấn đề"] || "",
-            std.comments.dacThu,
-            std.individualComments["Ngôn ngữ"] || "",
-            std.individualComments["Tính toán"] || "",
-            std.individualComments["Khoa học"] || "",
-            std.individualComments["Thẩm mĩ"] || "",
-            std.individualComments["Thể chất"] || "",
-            std.individualComments["Công nghệ"] || "",
-            std.individualComments["Tin học"] || "",
-            std.comments.phamChat,
-            std.individualComments["Yêu nước"] || "",
-            std.individualComments["Nhân ái"] || "",
-            std.individualComments["Chăm chỉ"] || "",
-            std.individualComments["Trung thực"] || "",
-            std.individualComments["Trách nhiệm"] || ""
-          ]);
-        });
-
-        merges = [
-          { s: { r: 0, c: 0 }, e: { r: 1, c: 0 } },  { s: { r: 0, c: 1 }, e: { r: 1, c: 1 } }, 
-          { s: { r: 0, c: 2 }, e: { r: 1, c: 2 } },  { s: { r: 0, c: 3 }, e: { r: 1, c: 3 } }, 
-          { s: { r: 0, c: 4 }, e: { r: 0, c: 7 } }, 
-          { s: { r: 0, c: 8 }, e: { r: 0, c: 15 } }, 
-          { s: { r: 0, c: 16 }, e: { r: 0, c: 21 } } 
-        ];
-
-        cols = [
-          { wch: 5 }, { wch: 15 }, { wch: 22 }, { wch: 10 }, 
-          { wch: 50 }, { wch: 25 }, { wch: 25 }, { wch: 25 },
-          { wch: 50 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, 
-          { wch: 50 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }, { wch: 20 }
-        ];
-      }
+      students.forEach((std, idx) => {
+        const nameParts = (std.name || "").trim().split(/\s+/);
+        const ten = nameParts.pop() || "";
+        const ho = nameParts.join(" ");
+        wsData.push([
+          idx + 1,
+          std.studentId || "",
+          ho,
+          ten,
+          std.comments.chung || "",
+          ""
+        ]);
+      });
 
       const worksheet = XLSX.utils.aoa_to_sheet(wsData);
-      worksheet['!merges'] = merges;
-      worksheet['!cols'] = cols;
+      worksheet['!cols'] = [
+        { wch: 5 }, { wch: 15 }, { wch: 20 }, { wch: 20 }, { wch: 60 }, { wch: 10 }
+      ];
 
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, "Tong_Hop");
-      
+
       const outFileName = gradeBlock === 'k12' ? "Ket_Qua_Nhan_Xet_Khoi_1_2.xlsx" : "Ket_Qua_Nhan_Xet_Khoi_3_4_5.xlsx";
       XLSX.writeFile(workbook, outFileName);
     } catch (error: any) {

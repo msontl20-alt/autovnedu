@@ -71,19 +71,19 @@ export const ALL_SUBJECTS_BANK: Record<string, Record<string, Record<string, str
     },
     "4": {
       excellent: ["Nắm chắc kiến thức đã học. Tính toán thành thạo, giải toán đúng.", "Tiếp thu nhanh. Hiểu và làm chính xác các bài tập.", "Có tư duy toán tốt, tính toán cẩn thận, giải toán thành thạo."],
-      good: ["Học khá, biết tính thành thạo các phép tính.", "Tiếp thu bài khá tốt. Thực hành thành thạo các bài tập."],
+      good: ["Biết tính thành thạo các phép tính.", "Tiếp thu bài khá tốt. Thực hành thành thạo các bài tập."],
       fair: ["Nắm được kiến thức cơ bản tuy nhiên thực hiện phép tính còn chậm.", "Đã hoàn thành nội dung môn học nhưng tính toán còn hay nhầm lẫn."],
       poor: ["Tiếp thu bài chậm, tính toán chưa cẩn thận, giải toán chưa tốt.", "Chưa nắm chắc kiến thức, kĩ năng môn học."]
     },
     "5": {
-      excellent: ["Học tốt, biết tính thành thạo chu vi và diện tích các hình học.", "Giỏi toán, tính nhanh thành thạo các phép tính.", "Sáng tạo trong giải toán có lời văn và giải các dạng toán phức tạp."],
+      excellent: ["biết tính thành thạo chu vi và diện tích các hình học.", "tính nhanh thành thạo các phép tính.", "Sáng tạo trong giải toán có lời văn và giải các dạng toán phức tạp."],
       good: ["Làm bài nhanh, kĩ năng tính toán tốt, trình bày sạch đẹp.", "Nắm vững kiến thức phân số, số thập phân và vận dụng khá tốt."],
       fair: ["Làm đúng kết quả nhưng đặt tính chưa cẩn thận, cần chú ý.", "Biết giải toán nhưng đôi khi trình bày câu lời giải chưa đúng."],
       poor: ["Tiếp thu chậm, tính toán sai nhiều, cần rèn luyện thêm.", "Chưa nắm vững các phép toán with phân số và số thập phân."]
     },
     "general": {
       excellent: ["Nắm vững kiến thức, kĩ năng giải toán thành thạo.", "Thông minh, tính toán nhanh nhẹn, chính xác."],
-      good: ["Học khá tốt môn Toán, tính toán cẩn thận.", "Nắm vững các phép tính cơ bản và biết ứng dụng."],
+      good: ["Biết tính toán cẩn thận môn Toán.", "Nắm vững các phép tính cơ bản và biết ứng dụng."],
       fair: ["Hoàn thành các dạng toán cơ bản nhưng còn chậm.", "Biết làm tính nhưng cần trình bày cẩn thận hơn."],
       poor: ["Cần ôn luyện nhiều hơn các kĩ năng tính toán cơ bản.", "Còn lúng túng khi giải toán có lời văn."]
     }
@@ -161,7 +161,7 @@ export const ALL_SUBJECTS_BANK: Record<string, Record<string, Record<string, str
   "Lịch sử và Địa lí": {
     "general": {
       excellent: ["Nắm vững kiến thức lịch sử, địa lí, biết vận dụng vào thực tiễn tuyệt vời.", "Tiếp thu nhanh, ghi nhớ các sự kiện và đặc điểm địa lí rất tốt."],
-      good: ["Học khá, biết liên hệ kiến thức Lịch sử - Địa lí vào đời sống.", "Nắm vững kiến thức cơ bản và hoàn thành tốt bài học."],
+      good: ["Biết liên hệ kiến thức Lịch sử - Địa lí vào đời sống.", "Nắm vững kiến thức cơ bản và hoàn thành tốt bài học."],
       fair: ["Nắm được kiến thức cơ bản nhưng cần tích cực chủ động hơn.", "Hoàn thành môn học, cần học kỹ hơn các mốc lịch sử, sự kiện."],
       poor: ["Chưa hoàn thành kiến thức kĩ năng môn Lịch sử - Địa lí."]
     }
@@ -169,7 +169,7 @@ export const ALL_SUBJECTS_BANK: Record<string, Record<string, Record<string, str
   "Công nghệ": {
     "general": {
       excellent: ["Nắm vững kiến thức Công nghệ, vận dụng linh hoạt vào thực hành.", "Tích cực, chủ động tiếp thu bài, thao tác thủ công, kỹ thuật khéo léo."],
-      good: ["Học khá, biết vận dụng bài học công nghệ, kỹ thuật vào thực tiễn.", "Hoàn thành tốt các sản phẩm thực hành theo yêu cầu."],
+      good: ["Biết vận dụng bài học công nghệ, kỹ thuật vào thực tiễn.", "Hoàn thành tốt các sản phẩm thực hành theo yêu cầu."],
       fair: ["Hoàn thành các yêu cầu nội dung chương trình môn Công nghệ.", "Cần tích cực thực hành và chủ động hơn trong học tập."],
       poor: ["Chưa hoàn thành kiến thức kĩ năng thực hành môn Công nghệ."]
     }

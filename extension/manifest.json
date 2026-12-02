@@ -1,0 +1,35 @@
+{
+  "name": "AutoComment VnEdu",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "description": "Tự động tạo nhận xét năng lực & phẩm chất cho VnEdu",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://*.vnedu.vn/*", "http://*.vnedu.vn/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AutoComment VnEdu",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.vnedu.vn/*", "http://*.vnedu.vn/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}
